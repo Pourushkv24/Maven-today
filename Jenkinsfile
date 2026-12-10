@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     tools {
-        // Matches the Maven tool name configured in Jenkins -> Manage Jenkins -> Tools
         maven 'Maven-3.x'
     }
 
@@ -35,10 +34,7 @@ pipeline {
 
         stage('Docker Image Tagging') {
             steps {
-                bat '''
-                    docker tag %DOCKER_IMAGE%:%IMAGE_TAG% ^
-                        %DOCKER_IMAGE%:latest
-                '''
+                bat 'docker tag %DOCKER_IMAGE%:%IMAGE_TAG% %DOCKER_IMAGE%:latest'
             }
         }
 
@@ -51,12 +47,10 @@ pipeline {
                         passwordVariable: 'DOCKER_PASSWORD'
                     )
                 ]) {
-                    bat '''
-                        echo %DOCKER_PASSWORD%| docker login -u %DOCKER_USERNAME% --password-stdin
-                        docker push %DOCKER_IMAGE%:%IMAGE_TAG%
-                        docker push %DOCKER_IMAGE%:latest
-                        docker logout
-                    '''
+                    bat 'echo %DOCKER_PASSWORD%| docker login -u %DOCKER_USERNAME% --password-stdin'
+                    bat 'docker push %DOCKER_IMAGE%:%IMAGE_TAG%'
+                    bat 'docker push %DOCKER_IMAGE%:latest'
+                    bat 'docker logout'
                 }
             }
         }
@@ -67,10 +61,6 @@ pipeline {
             echo 'Docker image successfully pushed to Docker Hub!'
         }
         failure {
-            echo 'Pipeline failed. Check the Jenkins console output.'
-        }
-    }
-}
             echo 'Pipeline failed. Check the Jenkins console output.'
         }
     }
