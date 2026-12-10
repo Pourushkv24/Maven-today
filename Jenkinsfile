@@ -2,12 +2,12 @@ pipeline {
     agent any
 
     tools {
-        // Replace 'Maven-3.x' with the exact Name defined in Manage Jenkins -> Tools
+        // Matches the Maven tool name configured in Jenkins -> Manage Jenkins -> Tools
         maven 'Maven-3.x'
     }
 
     environment {
-        DOCKER_IMAGE = "pourushkv/jenkins-docker-demo"
+        DOCKER_IMAGE = "pourushkv/docker3"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
@@ -22,7 +22,6 @@ pipeline {
         stage('Application Build') {
             steps {
                 echo 'Building Java application...'
-                // Must call 'mvn', not the tool name
                 bat 'mvn clean package'
             }
         }
@@ -68,6 +67,10 @@ pipeline {
             echo 'Docker image successfully pushed to Docker Hub!'
         }
         failure {
+            echo 'Pipeline failed. Check the Jenkins console output.'
+        }
+    }
+}
             echo 'Pipeline failed. Check the Jenkins console output.'
         }
     }
