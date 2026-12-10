@@ -17,7 +17,7 @@ pipeline {
         stage('Application Build') {
             steps {
                 echo 'Building Java application...'
-                bat 'mvn clean package'
+                bat 'Maven-3.x'
             }
         }
 
