@@ -24,7 +24,7 @@ pipeline {
         stage('Docker Image Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t vijaycp12/jenkins-docker:build-%BUILD_NUMBER% .'
+                bat 'docker build -t pourushkv/jenkins-docker-demo:build-%BUILD_NUMBER% .'
             }
         }
 
