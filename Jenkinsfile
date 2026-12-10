@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    tools {
+        // Replace 'Maven-3.x' with the exact Name defined in Manage Jenkins -> Tools
+        maven 'Maven-3.x'
+    }
+
     environment {
         DOCKER_IMAGE = "pourushkv/jenkins-docker-demo"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
@@ -17,14 +22,15 @@ pipeline {
         stage('Application Build') {
             steps {
                 echo 'Building Java application...'
-                bat 'Maven-3.x'
+                // Must call 'mvn', not the tool name
+                bat 'mvn clean package'
             }
         }
 
         stage('Docker Image Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t pourushkv/jenkins-docker-demo:build-%BUILD_NUMBER% .'
+                bat 'docker build -t %DOCKER_IMAGE%:%IMAGE_TAG% .'
             }
         }
 
